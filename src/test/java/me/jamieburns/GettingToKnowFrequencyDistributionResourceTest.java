@@ -10,6 +10,7 @@ import java.util.List;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.greaterThan;
+import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.mockito.Mockito.when;
 
@@ -35,8 +36,9 @@ class GettingToKnowFrequencyDistributionResourceTest {
             .when().get("/fd")
             .then()
             .statusCode(200)
-            .body("frequencyList.size()", greaterThan(0))
-            .body("frequencyList[0]", notNullValue());
+            .body("success", is(true))
+            .body("frequencyDistribution.size()", greaterThan(0))
+            .body("frequencyDistribution[0]", notNullValue());
     }
 
     @Test
@@ -56,7 +58,8 @@ class GettingToKnowFrequencyDistributionResourceTest {
             .when().get("/fd/sorted")
             .then()
             .statusCode(200)
-            .body("frequencyList.size()", greaterThan(0))
-            .body("version", notNullValue());
+            .body("success", is(true))
+            .body("frequencyDistribution.size()", greaterThan(0))
+            .body("algorithmVersion", notNullValue());
     }
 }

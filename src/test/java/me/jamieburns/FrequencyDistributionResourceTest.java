@@ -26,7 +26,7 @@ class FrequencyDistributionResourceTest {
             .when().post("/fd")
             .then()
             .statusCode(200)
-            .body("frequencyList.size()", equalTo(4));
+            .body("frequencyDistribution.size()", equalTo(4));
     }
 
     @Test
@@ -38,8 +38,8 @@ class FrequencyDistributionResourceTest {
             .when().post("/fd")
             .then()
             .statusCode(200)
-            .body("frequencyList.size()", equalTo(0))
-            .body("version", notNullValue());
+            .body("frequencyDistribution.size()", equalTo(0))
+            .body("algorithmVersion", notNullValue());
     }
 
     static Stream<FrequencyDistributionService> frequencyDistributionServices() {
