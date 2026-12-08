@@ -22,7 +22,7 @@ public interface RandomIntegersClient {
     // @Retry(maxRetries = 2, delay = 3000)
     //
     // configurable at runtime
-    @ApplyGuard("random-integers-client-retry")
+    @ApplyGuard("random-integers-client-guard")
     public Uni<RandomIntegersResponse> generateRandomIntegers(
         @QueryParam("numberOfIntegers") Integer numberOfIntegers
     );
