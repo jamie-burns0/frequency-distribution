@@ -48,7 +48,8 @@ class FrequencyDistributionResourceTest {
             new FrequencyDistributionService2(),
             new FrequencyDistributionService3(),
             new FrequencyDistributionService4(),
-            new FrequencyDistributionService5()
+            new FrequencyDistributionService5(),
+            new FrequencyDistributionService6()
         );
     }
 
@@ -76,7 +77,7 @@ class FrequencyDistributionResourceTest {
             new Frequency(4, 2),
             new Frequency(2, 1)
         );
-
+;
         assertEquals(expected, service.toFrequencyDistributionSortedByF(input));
     }
 

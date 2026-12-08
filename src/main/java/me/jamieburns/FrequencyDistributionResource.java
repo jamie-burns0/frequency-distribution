@@ -17,7 +17,7 @@ public class FrequencyDistributionResource {
     private ApiResponseHelper helper;
 
     public FrequencyDistributionResource(
-        @Named(FrequencyDistributionService5.VERSION) FrequencyDistributionService fdService)
+        @Named(FrequencyDistributionService6.VERSION) FrequencyDistributionService fdService)
     {
         this.fdService = fdService;
         this.helper = new ApiResponseHelper(fdService);

@@ -7,7 +7,8 @@ sealed interface FrequencyDistributionService
             FrequencyDistributionService2, 
             FrequencyDistributionService3, 
             FrequencyDistributionService4,
-            FrequencyDistributionService5
+            FrequencyDistributionService5,
+            FrequencyDistributionService6
 {
     List<Frequency> toFrequencyDistributionSortedByN(List<Integer> data);
     List<Frequency> toFrequencyDistributionSortedByF(List<Integer> data);

@@ -15,6 +15,7 @@ public final class FrequencyDistributionService5 implements FrequencyDistributio
 
     public static final String VERSION = "FDS5";
 
+    @Override
     public String version() {
         return VERSION;
     }

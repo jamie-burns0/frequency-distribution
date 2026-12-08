@@ -22,7 +22,7 @@ public class GettingToKnowFrequencyDistributionResource {
     private ApiResponseHelper helper;
 
     public GettingToKnowFrequencyDistributionResource(
-        @Named(FrequencyDistributionService5.VERSION) FrequencyDistributionService fdService,
+        @Named(FrequencyDistributionService6.VERSION) FrequencyDistributionService fdService,
         RandomIntegersService randomService)
     {
         this.fdService = fdService;
