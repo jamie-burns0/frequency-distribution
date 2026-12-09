@@ -9,16 +9,15 @@ import jakarta.enterprise.context.ApplicationScoped;
 @ApplicationScoped 
 public class RandomIntegersService {
 
-    @RestClient
-    RandomIntegersClient client;
-
-    final int numberOfIntegers;
+    private final RandomIntegersClient client;
+    private final int numberOfIntegers;
 
     public RandomIntegersService(
+        @RestClient RandomIntegersClient client,
         @ConfigProperty(name = "max-number-of-integers")
         int numberOfIntegers
-    )
-    {
+    ) {
+        this.client = client;
         this.numberOfIntegers = numberOfIntegers;
     }
 
@@ -27,10 +26,6 @@ public class RandomIntegersService {
     }
 
     Uni<RandomIntegersResponse> generateRandomIntegers(int numberOfIntegers) {
-        return client.generateRandomIntegers(numberOfIntegers)
-            .onFailure().invoke(throwable -> System.out.println("RIS: failure: throwable=%s".formatted(throwable)))
-            .onFailure().recoverWithItem(throwable ->
-                new RandomIntegersResponse(false, null, throwable.getMessage())
-            );
+        return client.generateRandomIntegers(numberOfIntegers);
     }
 }

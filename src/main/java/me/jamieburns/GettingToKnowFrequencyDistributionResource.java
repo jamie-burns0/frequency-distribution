@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.function.Function;
 
 import io.smallrye.mutiny.Uni;
+import jakarta.annotation.PostConstruct;
 import jakarta.inject.Named;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
@@ -23,11 +24,18 @@ public class GettingToKnowFrequencyDistributionResource {
 
     public GettingToKnowFrequencyDistributionResource(
         @Named(FrequencyDistributionService6.VERSION) FrequencyDistributionService fdService,
-        RandomIntegersService randomService)
+        RandomIntegersService randomService,
+        ApiResponseHelper helper
+    )
     {
         this.fdService = fdService;
         this.randomService = randomService;
-        this.helper = new ApiResponseHelper(fdService);
+        this.helper = helper;
+    }
+
+    @PostConstruct
+    void postConstruct() {
+        helper.version(fdService.version());
     }
 
     @GET
@@ -50,13 +58,13 @@ public class GettingToKnowFrequencyDistributionResource {
                 if (!response.success()) {
                     return helper.newErrorResponse(response.error());
                 }
-                
+
                 return helper.newOkResponse(fn.apply(response.data()));
             })
-            .onFailure().recoverWithItem(throwable ->
-                helper.newErrorResponse(
+            .onFailure().recoverWithItem(throwable -> {
+                return helper.newErrorResponse(
                     "Failed to call random integers service: %s".formatted(throwable.getMessage())
-                )
-            );
+                );
+            });
     }    
 }

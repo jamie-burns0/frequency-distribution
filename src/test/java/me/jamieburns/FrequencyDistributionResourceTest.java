@@ -93,7 +93,8 @@ class FrequencyDistributionResourceTest {
     @MethodSource("requestsWithNoData")
     void testRequestHasNoData(FrequencyDistributionRequest request) {
         var resource = new FrequencyDistributionResource(
-            new FrequencyDistributionService5()
+            new FrequencyDistributionService5(),
+            new ApiResponseHelper()
         );
         
         assertEquals(true, resource.requestHasNoData(request));
@@ -110,7 +111,8 @@ class FrequencyDistributionResourceTest {
     @MethodSource("requestsWithData")
     void testRequestHasData(FrequencyDistributionRequest request) {
         var resource = new FrequencyDistributionResource(
-            new FrequencyDistributionService5()
+            new FrequencyDistributionService5(),
+            new ApiResponseHelper()
         );
         
         assertEquals(false, resource.requestHasNoData(request));

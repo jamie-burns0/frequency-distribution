@@ -1,5 +1,6 @@
 package me.jamieburns;
 
+import jakarta.annotation.PostConstruct;
 import jakarta.inject.Named;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
@@ -13,14 +14,21 @@ import jakarta.ws.rs.core.Response;
 @Produces(MediaType.APPLICATION_JSON)
 public class FrequencyDistributionResource {
 
-    private FrequencyDistributionService fdService;
+     private FrequencyDistributionService fdService;
     private ApiResponseHelper helper;
 
     public FrequencyDistributionResource(
-        @Named(FrequencyDistributionService6.VERSION) FrequencyDistributionService fdService)
+        @Named(FrequencyDistributionService6.VERSION) FrequencyDistributionService fdService,
+        ApiResponseHelper helper
+    )
     {
         this.fdService = fdService;
-        this.helper = new ApiResponseHelper(fdService);
+        this.helper = helper;
+    }
+
+    @PostConstruct
+    void postConstruct() {
+        helper.version(fdService.version());
     }
 
     @POST

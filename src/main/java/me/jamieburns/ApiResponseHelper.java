@@ -2,15 +2,17 @@ package me.jamieburns;
 
 import java.util.List;
 
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
+@ApplicationScoped
 public class ApiResponseHelper {
 
     private String version;
 
-    public ApiResponseHelper(FrequencyDistributionService service) {
-        this.version = service.version();
+    public void version(String version) {
+        this.version = version;
     }
 
     Response newEmptyResponse() {
